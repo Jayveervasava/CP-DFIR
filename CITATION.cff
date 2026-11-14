@@ -8,7 +8,7 @@ authors:
   - family-names: Vasava
     given-names: Jayveer
     affiliation: "Parul University"
-repository-code: "https://github.com/jayveerv/DFIR-Framework-WebApp"
+repository-code: "https://github.com/jayveervasava/DFIR-Framework-WebApp"
 url: "https://cp-dfir-console.onrender.com/"
 abstract: >-
   CP-DFIR collects evidence from Windows, Linux and AWS, converts it to one

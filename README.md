@@ -1,6 +1,6 @@
 # CP-DFIR: Cross-Platform DFIR Framework
 
-[![tests](https://github.com/jayveerv/DFIR-Framework-WebApp/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveerv/DFIR-Framework-WebApp/actions/workflows/tests.yml)
+[![tests](https://github.com/jayveervasava/DFIR-Framework-WebApp/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveervasava/DFIR-Framework-WebApp/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23973650.svg)](https://doi.org/10.5281/zenodo.23973650)
 ![version](https://img.shields.io/badge/version-1.3-blue.svg)
@@ -86,7 +86,7 @@ written after looking at the gaps in that collection, so their re-run is shown o
 Requirements: Python 3.12 or newer (the hosted demo uses 3.13).
 
 ```bash
-git clone https://github.com/jayveerv/DFIR-Framework-WebApp.git
+git clone https://github.com/jayveervasava/DFIR-Framework-WebApp.git
 cd DFIR-Framework-WebApp
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -448,7 +448,7 @@ To cite all versions (this DOI always resolves to the latest release), use [10.5
   version = {1.3},
   year    = {2026},
   doi     = {10.5281/zenodo.23973650},
-  url     = {https://github.com/jayveerv/DFIR-Framework-WebApp}
+  url     = {https://github.com/jayveervasava/DFIR-Framework-WebApp}
 }
 ```
 
