@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "CP-DFIR: Cross-Platform DFIR Framework"
-version: "1.3"
+version: "1.4"
 type: software
 license: MIT
 authors:
@@ -28,4 +28,4 @@ keywords:
   - chain of custody
   - Merkle tree
 doi: 10.5281/zenodo.23973650
-date-released: "2026-11-05"
+date-released: "2026-12-05"

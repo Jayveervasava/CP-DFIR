@@ -3,7 +3,7 @@
 [![tests](https://github.com/jayveervasava/CP-DFIR/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveervasava/CP-DFIR/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23973650.svg)](https://doi.org/10.5281/zenodo.23973650)
-![version](https://img.shields.io/badge/version-1.3-blue.svg)
+![version](https://img.shields.io/badge/version-1.4-blue.svg)
 
 **A Scalable Cross-Platform DFIR Framework for Automated Evidence Collection, Correlation, and Cloud Forensic Investigation**
 
@@ -31,7 +31,7 @@ evidence, run CP-DFIR on your own computer so the data never leaves it.
 
 ## Contents
 
-1. [What is new in v1.3](#what-is-new-in-v13)
+1. [What is new in v1.4](#what-is-new-in-v14)
 2. [Quick start](#quick-start)
 3. [Reproduce the paper](#reproduce-the-paper)
 4. [The web console](#the-web-console)
@@ -48,7 +48,19 @@ evidence, run CP-DFIR on your own computer so the data never leaves it.
 
 ---
 
-## What is new in v1.3
+## What is new in v1.4
+
+| Feature | What it does | File |
+|---|---|---|
+| Optional Sigma layer | The community Sigma rules can be applied to Windows logs as a second detection layer (`--sigma DIR`). Hits become flags with the rules' ATT&CK tags and join the same incidents, custody ledger and Merkle proofs. On the 117 held-out samples, frozen rules + Sigma name the correct technique on 46.2% (Section 4c) | `sigma_layer.py`, `normalize.py`, `correlate.py` |
+| Linux rules (2 to 14) | Root SSH login from outside, password spraying, denied sudo, log removal, download-and-execute, SSH key / cron / systemd persistence, disabled audit or firewall, account created / privileged group / password changed in an untrusted session | `normalize.py`, `correlate.py` |
+| Rule set | 74 rules mapped to 41 ATT&CK techniques; 39 event types (new `sigma_detection`) | `correlate.py` |
+| Tests | 117 automated tests (Sigma layer and Linux rules added) | `tests/` |
+| Example cases | Regenerated with the current version (each now has `merkle_tree.json`) | `cases/` |
+
+Simulated-scenario results, tampering tests and the frozen held-out baseline are unchanged by v1.4.
+
+## What was new in v1.3
 
 | Feature | What it does | File |
 |---|---|---|
