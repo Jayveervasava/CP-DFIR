@@ -5,7 +5,7 @@ set PY=
 where python >nul 2>&1 && set PY=python
 if "%PY%"=="" where py >nul 2>&1 && set PY=py
 if "%PY%"=="" goto nopython
-%PY% -c "import networkx, Evtx, boto3, psutil, flask, waitress" >nul 2>&1
+%PY% -c "import networkx, Evtx, boto3, psutil, flask, waitress, sigma" >nul 2>&1
 if errorlevel 1 (
   echo Installing required packages. This happens only once and needs internet.
   %PY% -m pip install -r requirements.txt
