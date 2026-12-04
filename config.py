@@ -19,6 +19,9 @@ HOST_MEMFD_ALLOW = ("runc",)         # memfd names that are normal (container ru
 CLOUD_KEY_STALE_DAYS = 90            # active access key unused (or never used) for longer than this
 HOST_RECENT_DAYS = 7                  # 'recent change' window for authorized_keys etc.
 SESSION_MAX_HOURS = 8                 # Linux session attribution window
+LINUX_ACCOUNT_WINDOW_MIN = 30          # useradd / passwd counts as attacker activity within this many minutes after an untrusted sudo on the host
+PASSWORD_SPRAY_MIN_USERS = 5          # distinct user names failing from one source against one host ...
+PASSWORD_SPRAY_WINDOW_MIN = 10        # ... within this many minutes
 
 DEFAULT_CASE = {
     "case_id": "CASE-001",

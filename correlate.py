@@ -53,6 +53,18 @@ FLAGS = {
     # ---- Linux
     "sudo_untrusted": ("T1548.003", "Sudo and Sudo Caching (untrusted session)", "medium"),
     "credential_access": ("T1552.001", "Unsecured Credentials: Credentials In Files", "high"),
+    "linux_root_ssh_login": ("T1078.003", "Valid Accounts: Local Accounts (root SSH login from outside)", "high"),
+    "linux_password_spray": ("T1110.003", "Brute Force: Password Spraying (many users from one source)", "medium"),
+    "linux_sudo_denied": ("T1548.003", "Sudo and Sudo Caching (denied attempt)", "medium"),
+    "linux_log_tampering": ("T1070.002", "Indicator Removal: Clear Linux or Mac System Logs", "high"),
+    "linux_download_exec": ("T1105", "Ingress Tool Transfer (download and execute)", "high"),
+    "linux_ssh_key_persistence": ("T1098.004", "Account Manipulation: SSH Authorized Keys", "high"),
+    "linux_cron_persistence": ("T1053.003", "Scheduled Task/Job: Cron", "medium"),
+    "linux_service_persistence": ("T1543.002", "Create or Modify System Process: Systemd Service", "medium"),
+    "linux_defense_disabled": ("T1562.001", "Impair Defenses: Disable or Modify Tools (Linux)", "high"),
+    "linux_account_created": ("T1136.001", "Create Account: Local Account (in an untrusted session)", "high"),
+    "linux_priv_group_add": ("T1098", "Account Manipulation (user added to a privileged group)", "high"),
+    "linux_password_changed": ("T1098", "Account Manipulation (password changed in an untrusted session)", "medium"),
     # ---- AWS CloudTrail activity
     "external_api_use": ("T1078.004", "Valid Accounts: Cloud Accounts (use from outside network)", "medium"),
     "access_key_created": ("T1098.001", "Account Manipulation: Additional Cloud Credentials", "high"),
@@ -105,7 +117,10 @@ RULE_FAMILIES = {
                 "encoded_powershell", "suspicious_powershell", "lolbin_abuse", "lolbin_network", "credential_dump_tool", "lsass_access",
                 "service_installed", "scheduled_task_created", "admin_share_access", "remote_service_control", "registry_persistence",
                 "account_security_weakened", "delegation_or_spn_set", "suspicious_account_rename", "password_reset_by_other", "defender_tampering"),
-    "Linux": ("sudo_untrusted", "credential_access"),
+    "Linux": ("sudo_untrusted", "credential_access", "linux_root_ssh_login", "linux_password_spray", "linux_sudo_denied",
+              "linux_log_tampering", "linux_download_exec", "linux_ssh_key_persistence", "linux_cron_persistence",
+              "linux_service_persistence", "linux_defense_disabled", "linux_account_created", "linux_priv_group_add",
+              "linux_password_changed"),
     "AWS CloudTrail": ("external_api_use", "access_key_created", "iam_change_external", "logging_disabled", "monitoring_disabled",
                        "bulk_download", "secrets_bulk_retrieval", "snapshot_shared", "user_data_modified", "bucket_policy_changed_external",
                        "root_account_used"),
@@ -117,6 +132,19 @@ RULE_FAMILIES = {
 }
 
 # ------------------------------------------------------------------ patterns
+# Linux command rules (sudo COMMAND= text)
+LX_LOG_TAMPER_RE = re.compile(r"(?:\b(?:rm|truncate|shred|unlink)\b[^|;&]*\s|>\s*)\S*/var/log/(?:auth\.log|secure|syslog|messages|wtmp|btmp|lastlog|audit/|journal)"
+                              r"|journalctl\s+.*--(?:vacuum-\S+|rotate)|\bhistory\s+-c\b|unset\s+HISTFILE|HISTSIZE=0|ln\s+-sf?\s+/dev/null\s+\S*history", re.I)
+LX_DL_EXEC_RE = re.compile(r"\b(?:curl|wget)\b[^|;&]*(?:\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b|;\s*(?:sudo\s+)?(?:ba)?sh\s)"
+                           r"|\b(?:curl|wget)\b.*&&\s*(?:sudo\s+)?chmod\s+\+?[0-7]*x", re.I)
+LX_AUTHKEYS_RE = re.compile(r"authorized_keys2?\b", re.I)
+LX_AUTHKEYS_READ_RE = re.compile(r"^\S*\b(?:cat|less|more|head|tail|grep|stat|ls)\s", re.I)
+LX_CRON_RE = re.compile(r"\bcrontab\s+(?!-l\b)\S|(?:\b(?:tee|cp|mv|install)\b[^|;&]*\s|>>?\s*)\S*(?:/etc/cron|/var/spool/cron)", re.I)
+LX_SYSTEMD_RE = re.compile(r"systemctl\s+(?:--now\s+)?enable\b|(?:\b(?:tee|cp|mv|install|ln)\b[^|;&]*\s|>>?\s*)\S*/(?:etc|lib|usr/lib)/systemd/system/", re.I)
+LX_DEFENSE_RE = re.compile(r"systemctl\s+(?:stop|disable|mask)\s+(?:auditd|apparmor|firewalld|ufw|rsyslog|syslog|falco|osqueryd|wazuh-agent)\b"
+                           r"|\bufw\s+disable\b|\bsetenforce\s+0\b|\biptables\s+-F\b|\bauditctl\s+-e\s*0\b|\bservice\s+(?:auditd|rsyslog)\s+stop\b", re.I)
+LX_PRIV_GROUPS = {"sudo", "wheel", "admin", "root", "adm", "docker", "lxd", "shadow"}
+
 CRED_RE = re.compile(r"\.aws/credentials|id_rsa|id_ed25519|/etc/shadow|\.ssh/")
 CRED_PATH_RE = re.compile(r"(\S*(?:\.aws/credentials|id_rsa|id_ed25519|/etc/shadow)\S*)")
 
@@ -271,6 +299,19 @@ def detect(events, cfg):
             bf_last[key] = max(h["epoch"] for h in hits)
             for h in hits:
                 _flag(h, "brute_force")
+    # --- password spraying on Linux: many different user names failing from one source against one host
+    for (src, host, ip), grp in fails.items():
+        if src != "linux":
+            continue
+        win = config.PASSWORD_SPRAY_WINDOW_MIN * 60
+        j = 0
+        for i in range(len(grp)):
+            while grp[i]["epoch"] - grp[j]["epoch"] > win:
+                j += 1
+            window = grp[j:i + 1]
+            if len({(w["user"] or "").lower() for w in window}) >= config.PASSWORD_SPRAY_MIN_USERS:
+                for w in window:
+                    _flag(w, "linux_password_spray")
     for e in events:
         if e["event_type"] == "auth_success" and e["src_ip"]:
             last = bf_last.get((e["source"], e["host"], e["src_ip"]))
@@ -310,7 +351,7 @@ def detect(events, cfg):
             pid_ips[(e["host"], _x(e).get("pid"))].add(e["src_ip"])
 
     # --- session attribution + per-event rules (events are time-ordered)
-    win_sess, lin_sess = {}, {}
+    win_sess, lin_sess, lin_untrusted_cmd = {}, {}, {}
     for e in events:
         s, t, x = e["source"], e["event_type"], _x(e)
         cmd = e["detail"] or ""
@@ -420,6 +461,31 @@ def detect(events, cfg):
                 _flag(e, "sudo_untrusted")
                 if CRED_RE.search(e["target"] or ""):
                     _flag(e, "credential_access")
+                lin_untrusted_cmd[e["host"]] = e["epoch"]
+            if t == "auth_success" and e["user"] == "root" and ext(e["src_ip"]):
+                _flag(e, "linux_root_ssh_login")
+            if t == "command_exec":
+                cmd = e["target"] or ""
+                if e["outcome"] == "failure":
+                    _flag(e, "linux_sudo_denied")
+                if LX_LOG_TAMPER_RE.search(cmd):
+                    _flag(e, "linux_log_tampering")
+                if LX_DL_EXEC_RE.search(cmd):
+                    _flag(e, "linux_download_exec")
+                if LX_AUTHKEYS_RE.search(cmd) and not LX_AUTHKEYS_READ_RE.search(cmd):
+                    _flag(e, "linux_ssh_key_persistence")
+                if LX_CRON_RE.search(cmd):
+                    _flag(e, "linux_cron_persistence")
+                if LX_SYSTEMD_RE.search(cmd):
+                    _flag(e, "linux_service_persistence")
+                if LX_DEFENSE_RE.search(cmd):
+                    _flag(e, "linux_defense_disabled")
+            if t == "group_add" and (e["target"] or "").lower() in LX_PRIV_GROUPS:
+                _flag(e, "linux_priv_group_add")
+            if t in ("account_created", "password_reset"):
+                t_cmd = lin_untrusted_cmd.get(e["host"])
+                if t_cmd is not None and 0 <= e["epoch"] - t_cmd <= config.LINUX_ACCOUNT_WINDOW_MIN * 60:
+                    _flag(e, "linux_account_created" if t == "account_created" else "linux_password_changed")
         elif s == "aws" and t in ("trail_state", "account_state", "iam_user_state", "access_key_state", "role_state", "bucket_state", "sg_state"):
             _posture(e, x, cfg)
         elif s == "aws":

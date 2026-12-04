@@ -225,7 +225,7 @@ Command line: `python main.py triage | collect-host | demo | evaluate | real-eva
 |---|---|---|
 | Acquisition | `collect.py`, `hostcollect.py`, `cloudstate.py` | Copies logs into `evidence/` (hash before and after). Live host collector (section 3b), Windows `wevtutil` (XML / .evtx), AWS boto3 `LookupEvents`, Linux local or SSH |
 | Normalisation | `normalize.py` | All formats into one schema; all times in UTC |
-| Correlation | `correlate.py` | 62 rule types, all mapped to MITRE ATT&CK (Windows 21, Linux 2, login / brute force 2, AWS CloudTrail 11, live host 15, AWS account posture 11) plus a NetworkX entity graph. Every connected component that contains an activity alert becomes an incident (posture findings alone do not create incidents) |
+| Correlation | `correlate.py` | 74 rule types mapped to 41 MITRE ATT&CK techniques (Windows 21, Linux 14, login / brute force 2, AWS CloudTrail 11, live host 15, AWS account posture 11) plus a NetworkX entity graph. Every connected component that contains an activity alert becomes an incident (posture findings alone do not create incidents) |
 | Chain of custody | `custody.py`, `merkle.py` | SHA-256 of every action in a hash-chained ledger with **optional HMAC** (signed with a secret key). Detects a changed file, a changed entry, a deleted entry, reordered entries, a removed last entry, and a fully rewritten chain (with HMAC). **Merkle per-finding proofs:** every finding (flagged event) is a leaf of a SHA-256 Merkle tree; the tree is written to `merkle_tree.json` and its root is recorded in the ledger, so one finding can be handed over and checked on its own |
 | Reporting | `report.py` | Self-contained HTML report (no internet or JavaScript needed) |
 | Evaluation | `evaluate.py`, `generate_data.py` | Simulated scenarios with ground truth, tampering tests, scalability |
@@ -344,7 +344,7 @@ Full detail is in `results/real_data_report.html`. The data is downloaded from G
 | Data | What | Result |
 |---|---|---|
 | **Windows** EVTX-ATTACK-SAMPLES | 278 real attack captures, 37,364 records | **0 parse errors.** 232 samples (83.5%) contain supported events (12.2% before the parser work). Of 26 labelled samples, **25 detected**; on 5 deliberately hard or unsupported cases, **1 of 5** (Kerberos password spray 4771, caught by the brute-force rule since v1.3 counts 4768/4771 failures) |
-| **Linux** LogHub OpenSSH_2k | A real Internet-facing SSH server, 2,000 lines | 520 events (26%); failures **527 = 527** against an independent regex count; brute-force IPs **11 = 11** against an independent naive detector (same set) |
+| **Linux** LogHub OpenSSH_2k | A real Internet-facing SSH server, 2,000 lines | 520 events (26%); failures **527 = 527** against an independent regex count; brute-force IPs **11 = 11** against an independent naive detector (same set); since v1.4 the password-spraying rule also marks 4 of these sources, each trying 5 to 28 different user names |
 | Linux LogHub Linux_2k | Older RedHat format | 489 events (24.4%); brute-force IPs 39 = 39 |
 | **AWS** Stratus Red Team CloudTrail | 4 real attack samples (15 events) | **4 of 4 detected** (earlier version: 1 of 4 and a crash on one file) |
 

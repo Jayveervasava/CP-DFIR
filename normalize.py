@@ -33,6 +33,10 @@ _FAILED = re.compile(r"Failed (?:password|publickey) for (?:invalid user )?(\S+)
 _ACCEPT = re.compile(r"Accepted (?:password|publickey|keyboard-interactive/pam) for (\S+) from (\S+) port \d+")
 _SUDO = re.compile(r"^\s*(\S+)\s+:\s+(?:.*?;\s*)?USER=(\S+)\s*;\s*COMMAND=(.*)$")
 _REPEAT = re.compile(r"^message repeated (\d+) times?: \[ ?(.*?) ?\]$")
+_USERMOD_GROUP = re.compile(r"add '([^']+)' to group '([^']+)'")
+_GPASSWD_GROUP = re.compile(r"user (\S+) added by (\S+) to group (\S+)")
+_PASSWD_CHANGED = re.compile(r"password changed for (\S+)")
+_SUDO_DENIED = re.compile(r"NOT in sudoers|incorrect password attempt|user NOT authorized|command not allowed", re.I)
 _PAMFAIL = re.compile(r"authentication failure;.*?rhost=(\S*)(?:\s+user=(\S+))?")
 _USERADD = re.compile(r"new user: name=([^,\s]+)")
 
@@ -314,8 +318,16 @@ def parse_linux(path, tz_offset="+05:30", year=2026):
                 e.update(event_type="auth_success", user=mm_.group(1), src_ip=_ip(mm_.group(2)), outcome="success",
                          detail="ssh login")
             elif proc == "sudo" and (mm_ := _SUDO.match(msg)):
-                e.update(event_type="command_exec", user=mm_.group(1), target=mm_.group(3).strip(), outcome="success",
-                         detail=f"sudo as {mm_.group(2)}")
+                denied = bool(_SUDO_DENIED.search(msg))
+                e.update(event_type="command_exec", user=mm_.group(1), target=mm_.group(3).strip(),
+                         outcome="failure" if denied else "success",
+                         detail=f"sudo as {mm_.group(2)}" + (" (denied)" if denied else ""))
+            elif proc == "usermod" and (mm_ := _USERMOD_GROUP.search(msg)):
+                e.update(event_type="group_add", target=mm_.group(2), outcome="success", detail=f"member {mm_.group(1)}")
+            elif proc == "gpasswd" and (mm_ := _GPASSWD_GROUP.search(msg)):
+                e.update(event_type="group_add", user=mm_.group(2), target=mm_.group(3), outcome="success", detail=f"member {mm_.group(1)}")
+            elif proc in ("passwd", "chpasswd") and (mm_ := _PASSWD_CHANGED.search(msg)):
+                e.update(event_type="password_reset", target=mm_.group(1), outcome="success", detail="password changed")
             elif proc == "useradd" and (mm_ := _USERADD.search(msg)):
                 e.update(event_type="account_created", target=mm_.group(1), outcome="success", detail="local account created")
             else:
