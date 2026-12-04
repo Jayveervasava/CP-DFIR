@@ -2,45 +2,9 @@
  "listed": true,
  "items": [
   {
-   "role": "cross-acct",
-   "path": "/",
-   "created": "2026-10-21T21:57:18Z",
-   "trust": [
-    {
-     "principal": "arn:aws:iam::999999999999:root",
-     "type": "AWS",
-     "conditional": false
-    }
-   ]
-  },
-  {
-   "role": "open-but-conditioned",
-   "path": "/",
-   "created": "2026-10-21T21:57:18Z",
-   "trust": [
-    {
-     "principal": "*",
-     "type": "*",
-     "conditional": true
-    }
-   ]
-  },
-  {
-   "role": "open-role",
-   "path": "/",
-   "created": "2026-10-21T21:57:18Z",
-   "trust": [
-    {
-     "principal": "*",
-     "type": "*",
-     "conditional": false
-    }
-   ]
-  },
-  {
    "role": "svc-role",
    "path": "/",
-   "created": "2026-10-21T21:57:18Z",
+   "created": "2026-12-04T21:36:01Z",
    "trust": [
     {
      "principal": "ec2.amazonaws.com",
@@ -50,13 +14,49 @@
    ]
   },
   {
+   "role": "open-but-conditioned",
+   "path": "/",
+   "created": "2026-12-04T21:36:01Z",
+   "trust": [
+    {
+     "principal": "*",
+     "type": "*",
+     "conditional": true
+    }
+   ]
+  },
+  {
    "role": "same-account",
    "path": "/",
-   "created": "2026-10-21T21:57:18Z",
+   "created": "2026-12-04T21:36:01Z",
    "trust": [
     {
      "principal": "arn:aws:iam::123456789012:root",
      "type": "AWS",
+     "conditional": false
+    }
+   ]
+  },
+  {
+   "role": "cross-acct",
+   "path": "/",
+   "created": "2026-12-04T21:36:01Z",
+   "trust": [
+    {
+     "principal": "arn:aws:iam::999999999999:root",
+     "type": "AWS",
+     "conditional": false
+    }
+   ]
+  },
+  {
+   "role": "open-role",
+   "path": "/",
+   "created": "2026-12-04T21:36:01Z",
+   "trust": [
+    {
+     "principal": "*",
+     "type": "*",
      "conditional": false
     }
    ]

@@ -3,19 +3,19 @@
  "account": "123456789012",
  "region": "us-east-1",
  "all_regions": false,
- "started_utc": "2026-10-21T21:57:19Z",
- "finished_utc": "2026-10-21T21:57:20Z",
- "reference_time": "2027-05-09T21:57:19Z",
+ "started_utc": "2026-12-04T21:36:03Z",
+ "finished_utc": "2026-12-04T21:36:03Z",
+ "reference_time": "2027-06-22T21:36:03Z",
  "artifacts": [
   {
    "name": "identity.json",
-   "sha256": "b7fba84b031ef007d1912213f21fd531d71e6961386ccf3794e2f898bb6cf77f",
+   "sha256": "34e8f1d65c4da17da61abf079b69b3db50f5b0d1165d9df152549a24c406bc14",
    "size": 158,
    "note": "caller identity and collection time"
   },
   {
    "name": "trails.json",
-   "sha256": "102eaae9ed750bf9badd401ed48266d7be3890be9bc1c46e707ebea57e12cc51",
+   "sha256": "5a7ccdfe1825cdedb6e40a27309b0880f239de1bc3ede20986ce17cf6d96322c",
    "size": 1125,
    "note": "CloudTrail trails and logging status"
   },
@@ -27,25 +27,25 @@
   },
   {
    "name": "iam_users.json",
-   "sha256": "042cc8c65652c3cf43939be87ad7d954e7213641e74be8fe9c54e9855af8da53",
+   "sha256": "8b4beb75d027f6fc20244c17ae27f769d01bd18253a04b63c29d8abc499a34dc",
    "size": 2561,
    "note": "IAM users, admin rights, MFA, access keys"
   },
   {
    "name": "iam_roles.json",
-   "sha256": "1ff68d9451e8ee26595ddc69bb273c3d45b98bae6569ad420552b843f0abd9d8",
+   "sha256": "8c5fda11b3b7c9e7a7655f88a10f350e0eac1aee2934938d7f567be42d49d9da",
    "size": 1056,
    "note": "IAM roles and their trust policies"
   },
   {
    "name": "s3_buckets.json",
-   "sha256": "52386b27ded9c301348ab4d4f506271bdde2a75caeace1f9d2066a08decee5e3",
+   "sha256": "bceeba35df905a4b6f5bfd9c4908108879634097bba147658c570ee304236ef0",
    "size": 2236,
    "note": "S3 public access block and bucket policy status"
   },
   {
    "name": "security_groups.json",
-   "sha256": "7d66a2b56f01f4137317eb4dd3cbb28e8cad41a715b6064374477bd743f89a33",
+   "sha256": "d29eda3e0f2b9c484936661b1c1956bf692325442f6f4edac7a29ac4adf28f56",
    "size": 1658,
    "note": "security group inbound rules"
   }

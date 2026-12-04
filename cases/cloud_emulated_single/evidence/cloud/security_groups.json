@@ -4,16 +4,16 @@
  ],
  "items": [
   {
-   "group_id": "sg-a2aa1fb3ca373d496",
+   "group_id": "sg-2f46668f0a856a2df",
    "name": "default",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": []
   },
   {
-   "group_id": "sg-cbf1946bfedc5c43b",
+   "group_id": "sg-ea93eefc16933cab1",
    "name": "ssh-world",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -28,9 +28,9 @@
    ]
   },
   {
-   "group_id": "sg-aba1dccad7ecb0642",
+   "group_id": "sg-e2b994cb81a9e109f",
    "name": "rdp-world",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -45,9 +45,9 @@
    ]
   },
   {
-   "group_id": "sg-957c35f42c86038ca",
+   "group_id": "sg-a0adfbd233d08447b",
    "name": "all-open",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -62,9 +62,9 @@
    ]
   },
   {
-   "group_id": "sg-39a114312c049e135",
+   "group_id": "sg-2b0f5d9599032e16d",
    "name": "web-443",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -79,9 +79,9 @@
    ]
   },
   {
-   "group_id": "sg-b820e3c2bbab04c0f",
+   "group_id": "sg-672a50a3e7dc33cca",
    "name": "db-internal",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {

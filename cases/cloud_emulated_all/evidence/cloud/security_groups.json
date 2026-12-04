@@ -41,240 +41,240 @@
  ],
  "items": [
   {
-   "group_id": "sg-dd7b2019916f52ad7",
+   "group_id": "sg-7400ccba57febcd95",
    "name": "default",
-   "vpc": "vpc-7e733ebb192d99d2f",
+   "vpc": "vpc-afe0f8e8547d0bded",
    "region": "af-south-1",
    "rules": []
   },
   {
-   "group_id": "sg-197fe7388254327e3",
+   "group_id": "sg-1fe59d0d65ee267d3",
    "name": "default",
-   "vpc": "vpc-72fa2b3a2eb6aed63",
+   "vpc": "vpc-6ddfc6f12fb65c29f",
    "region": "ap-east-1",
    "rules": []
   },
   {
-   "group_id": "sg-0c4c496ae3df3ca83",
+   "group_id": "sg-82df279195c9491a6",
    "name": "default",
-   "vpc": "vpc-b77fe6a3f5c8375aa",
+   "vpc": "vpc-2cf511538ee7e608e",
    "region": "ap-east-2",
    "rules": []
   },
   {
-   "group_id": "sg-a21b2ba9a57e74782",
+   "group_id": "sg-b8586788add60685b",
    "name": "default",
-   "vpc": "vpc-5e081d077f963af31",
+   "vpc": "vpc-78112bf89b2f3f076",
    "region": "ap-northeast-1",
    "rules": []
   },
   {
-   "group_id": "sg-66a9c288d4464ecb2",
+   "group_id": "sg-aca1423e6a1618120",
    "name": "default",
-   "vpc": "vpc-2cfb18dfb9d7ed053",
+   "vpc": "vpc-10f29b4652c1716bf",
    "region": "ap-northeast-2",
    "rules": []
   },
   {
-   "group_id": "sg-4223dcb914e044b38",
+   "group_id": "sg-7f6a06ef7c82ce5da",
    "name": "default",
-   "vpc": "vpc-a9eda03eddd1bdce8",
+   "vpc": "vpc-654bd2972647bb362",
    "region": "ap-northeast-3",
    "rules": []
   },
   {
-   "group_id": "sg-b4333ca3414e275a5",
+   "group_id": "sg-df07265ed9b5d8bf5",
    "name": "default",
-   "vpc": "vpc-c4e47057af0ab27ef",
+   "vpc": "vpc-ad97ca0521b290ed8",
    "region": "ap-south-1",
    "rules": []
   },
   {
-   "group_id": "sg-fd1f8ff8a36057dce",
+   "group_id": "sg-40676fb0e69612f85",
    "name": "default",
-   "vpc": "vpc-fa4b1224a6f44cc80",
+   "vpc": "vpc-6e5643408168fb201",
    "region": "ap-south-2",
    "rules": []
   },
   {
-   "group_id": "sg-4e80ebd20b444e0a2",
+   "group_id": "sg-104ce9cbc7bb6fa30",
    "name": "default",
-   "vpc": "vpc-192ac5af73edd7183",
+   "vpc": "vpc-41a66d1b367e2725b",
    "region": "ap-southeast-1",
    "rules": []
   },
   {
-   "group_id": "sg-9fd37f127d2f1e5dd",
+   "group_id": "sg-49fe1a09c60a7d794",
    "name": "default",
-   "vpc": "vpc-038027ad38494fda4",
+   "vpc": "vpc-93dbc582b98e64607",
    "region": "ap-southeast-2",
    "rules": []
   },
   {
-   "group_id": "sg-99364b4b21e08a4e8",
+   "group_id": "sg-b6bb10375e9012416",
    "name": "default",
-   "vpc": "vpc-819e62f45279c8df5",
+   "vpc": "vpc-d914d269bef2c7852",
    "region": "ap-southeast-3",
    "rules": []
   },
   {
-   "group_id": "sg-00bd797636ba787b2",
+   "group_id": "sg-85eb2042ba4131463",
    "name": "default",
-   "vpc": "vpc-3f698d32bf68789c1",
+   "vpc": "vpc-a0c942ae20e826f3d",
    "region": "ap-southeast-4",
    "rules": []
   },
   {
-   "group_id": "sg-3dc619047d0e6a91d",
+   "group_id": "sg-032e6a42818387e37",
    "name": "default",
-   "vpc": "vpc-702121271d7bb141b",
+   "vpc": "vpc-a9d24d3f8f6276aea",
    "region": "ap-southeast-5",
    "rules": []
   },
   {
-   "group_id": "sg-22a7747dd4e891d5f",
+   "group_id": "sg-58ff840828c6aa4cb",
    "name": "default",
-   "vpc": "vpc-2d0ef10d1b251b30b",
+   "vpc": "vpc-254c442acc97718ba",
    "region": "ap-southeast-6",
    "rules": []
   },
   {
-   "group_id": "sg-3070111609b2b08cb",
+   "group_id": "sg-efd7b9b803294eb44",
    "name": "default",
-   "vpc": "vpc-f51b3e5f1505a7a2a",
+   "vpc": "vpc-5a9576719f34131b2",
    "region": "ap-southeast-7",
    "rules": []
   },
   {
-   "group_id": "sg-fb4a857c694de91df",
+   "group_id": "sg-d111787d77b34ea52",
    "name": "default",
-   "vpc": "vpc-0e9d35a1e892e3f4e",
+   "vpc": "vpc-4a139d72aae714a06",
    "region": "ca-central-1",
    "rules": []
   },
   {
-   "group_id": "sg-c846e1046d13e95da",
+   "group_id": "sg-e876788de7db4a20b",
    "name": "default",
-   "vpc": "vpc-192439c25dfa51bed",
+   "vpc": "vpc-09dea40866ecc0ced",
    "region": "ca-west-1",
    "rules": []
   },
   {
-   "group_id": "sg-55f10eebe2bee8012",
+   "group_id": "sg-77686cd4596037eea",
    "name": "default",
-   "vpc": "vpc-c686b0eddf037f192",
+   "vpc": "vpc-abe6841c9fa665ce7",
    "region": "cn-north-1",
    "rules": []
   },
   {
-   "group_id": "sg-378a64fef2d239801",
+   "group_id": "sg-2534db4ae88ed8318",
    "name": "default",
-   "vpc": "vpc-650798e1965f93c2f",
+   "vpc": "vpc-32574df40e2136304",
    "region": "cn-northwest-1",
    "rules": []
   },
   {
-   "group_id": "sg-3e11e29c9755c2daf",
+   "group_id": "sg-1f03ba8fb913a67bd",
    "name": "default",
-   "vpc": "vpc-3a2b51f1841d196c3",
+   "vpc": "vpc-96a99c9c2ddbdeb03",
    "region": "eu-central-1",
    "rules": []
   },
   {
-   "group_id": "sg-5693c1c27621b2114",
+   "group_id": "sg-3df414ac530e1514c",
    "name": "default",
-   "vpc": "vpc-e56c6238c72aa8dfc",
+   "vpc": "vpc-9d1b6790b752684c0",
    "region": "eu-central-2",
    "rules": []
   },
   {
-   "group_id": "sg-dacc71e5f148942fa",
+   "group_id": "sg-6cbcb68ceb221d558",
    "name": "default",
-   "vpc": "vpc-cf9277f9966f32786",
+   "vpc": "vpc-5e80bdf63cf548689",
    "region": "eu-north-1",
    "rules": []
   },
   {
-   "group_id": "sg-ff290949ba623fd8d",
+   "group_id": "sg-c8134f9f21f0b2fbb",
    "name": "default",
-   "vpc": "vpc-06412c2a93f2c9702",
+   "vpc": "vpc-acf8a156f8ed16422",
    "region": "eu-south-1",
    "rules": []
   },
   {
-   "group_id": "sg-f3194e0c4ad524305",
+   "group_id": "sg-d1a65b0d19aec6044",
    "name": "default",
-   "vpc": "vpc-762600a01e44aa4e7",
+   "vpc": "vpc-613a88aaa3c0c0786",
    "region": "eu-south-2",
    "rules": []
   },
   {
-   "group_id": "sg-63ac328597391eb14",
+   "group_id": "sg-5882706683f898ccc",
    "name": "default",
-   "vpc": "vpc-2b8f9c1c48a0195be",
+   "vpc": "vpc-9b8dd10c93ea110ea",
    "region": "eu-west-1",
    "rules": []
   },
   {
-   "group_id": "sg-f5100cc7f989f0e95",
+   "group_id": "sg-4b24726874e33ed99",
    "name": "default",
-   "vpc": "vpc-d8cce97656fc5e350",
+   "vpc": "vpc-108f9586c8f694b58",
    "region": "eu-west-2",
    "rules": []
   },
   {
-   "group_id": "sg-79bf82a9047d0129a",
+   "group_id": "sg-23e2adaf96603d0f7",
    "name": "default",
-   "vpc": "vpc-f5c78bed6fe94f2d8",
+   "vpc": "vpc-54e162f8a3dc01927",
    "region": "eu-west-3",
    "rules": []
   },
   {
-   "group_id": "sg-9f64b8afe5c0cc7b8",
+   "group_id": "sg-d5d2100216540e94f",
    "name": "default",
-   "vpc": "vpc-c1e9b517e4180e057",
+   "vpc": "vpc-1857ac6d071b4edf9",
    "region": "il-central-1",
    "rules": []
   },
   {
-   "group_id": "sg-27040aff27d172d63",
+   "group_id": "sg-270d4d8542533c369",
    "name": "default",
-   "vpc": "vpc-98ffe6963a6385795",
+   "vpc": "vpc-e7f1249992197563a",
    "region": "me-central-1",
    "rules": []
   },
   {
-   "group_id": "sg-c2e77606f629504fb",
+   "group_id": "sg-300cb14a5e61c73df",
    "name": "default",
-   "vpc": "vpc-fe9a4062b8b264913",
+   "vpc": "vpc-b9090c557f812a66d",
    "region": "me-south-1",
    "rules": []
   },
   {
-   "group_id": "sg-98f26aca44fb6438d",
+   "group_id": "sg-6d852aba12bbe7f3d",
    "name": "default",
-   "vpc": "vpc-c3a232e642176f528",
+   "vpc": "vpc-bed6806bea6ea4a28",
    "region": "mx-central-1",
    "rules": []
   },
   {
-   "group_id": "sg-31effb21f32b9c481",
+   "group_id": "sg-8c99e64ab95bd8118",
    "name": "default",
-   "vpc": "vpc-0eec5696e416ff7df",
+   "vpc": "vpc-68be849376989a0ea",
    "region": "sa-east-1",
    "rules": []
   },
   {
-   "group_id": "sg-a2aa1fb3ca373d496",
+   "group_id": "sg-2f46668f0a856a2df",
    "name": "default",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": []
   },
   {
-   "group_id": "sg-cbf1946bfedc5c43b",
+   "group_id": "sg-ea93eefc16933cab1",
    "name": "ssh-world",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -289,9 +289,9 @@
    ]
   },
   {
-   "group_id": "sg-aba1dccad7ecb0642",
+   "group_id": "sg-e2b994cb81a9e109f",
    "name": "rdp-world",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -306,9 +306,9 @@
    ]
   },
   {
-   "group_id": "sg-957c35f42c86038ca",
+   "group_id": "sg-a0adfbd233d08447b",
    "name": "all-open",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -323,9 +323,9 @@
    ]
   },
   {
-   "group_id": "sg-39a114312c049e135",
+   "group_id": "sg-2b0f5d9599032e16d",
    "name": "web-443",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -340,9 +340,9 @@
    ]
   },
   {
-   "group_id": "sg-b820e3c2bbab04c0f",
+   "group_id": "sg-672a50a3e7dc33cca",
    "name": "db-internal",
-   "vpc": "vpc-df2805ebd573e2097",
+   "vpc": "vpc-4998e0632cfe7d9f6",
    "region": "us-east-1",
    "rules": [
     {
@@ -357,44 +357,44 @@
    ]
   },
   {
-   "group_id": "sg-fc9873e241b923a41",
+   "group_id": "sg-28c6c3fa8b4a68121",
    "name": "default",
-   "vpc": "vpc-7fc8709c9ee0787fd",
+   "vpc": "vpc-960beb229d731f7a5",
    "region": "us-east-2",
    "rules": []
   },
   {
-   "group_id": "sg-4be6c19615e6bd238",
+   "group_id": "sg-7e497cb4f01f0727b",
    "name": "default",
-   "vpc": "vpc-70a37aa17e6272967",
+   "vpc": "vpc-3fa89f8b6aff496f2",
    "region": "us-gov-east-1",
    "rules": []
   },
   {
-   "group_id": "sg-82c5cef5e8bae0be0",
+   "group_id": "sg-3fe25c28726174d92",
    "name": "default",
-   "vpc": "vpc-4b3dadf76560fa52b",
+   "vpc": "vpc-970994e0079ce2368",
    "region": "us-gov-west-1",
    "rules": []
   },
   {
-   "group_id": "sg-d806940c6af9f3880",
+   "group_id": "sg-064413cc4a4481322",
    "name": "default",
-   "vpc": "vpc-857f03b207cac8874",
+   "vpc": "vpc-6a9a8a558b213dc89",
    "region": "us-west-1",
    "rules": []
   },
   {
-   "group_id": "sg-7ed61489b1d829e94",
+   "group_id": "sg-4fb639139f08c83e5",
    "name": "default",
-   "vpc": "vpc-7a879582debbbb60e",
+   "vpc": "vpc-29dacbad72b402979",
    "region": "us-west-2",
    "rules": []
   },
   {
-   "group_id": "sg-fade44ac0b3203a3e",
+   "group_id": "sg-7759db45990c91a41",
    "name": "ssh-world-west",
-   "vpc": "vpc-7a879582debbbb60e",
+   "vpc": "vpc-29dacbad72b402979",
    "region": "us-west-2",
    "rules": [
     {
