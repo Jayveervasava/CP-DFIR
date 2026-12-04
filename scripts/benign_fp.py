@@ -51,12 +51,12 @@ def find_files(root, linux):
     return sorted(out)
 
 
-def measure(files, linux, tz="+00:00", year=2024, log=print):
+def measure(files, linux, tz="+00:00", year=2024, log=print, sigma=None):
     cfg = config.load_case_config(None)
     rows = []
     for i, p in enumerate(files, 1):
         try:
-            ev, st = normalize.parse_linux(p, tz, year) if linux else normalize.parse_windows(p)
+            ev, st = normalize.parse_linux(p, tz, year) if linux else normalize.parse_windows(p, sigma=sigma)
         except Exception as e:                                           # noqa: BLE001  (e.g. python-evtx cannot decode the file)
             rows.append(dict(file=p, error=str(e)[:200], records=0, supported=0, alerted_events=0, flags={}))
             continue
@@ -65,7 +65,8 @@ def measure(files, linux, tz="+00:00", year=2024, log=print):
         if ev:
             correlate.correlate(ev, cfg)
         flags = collections.Counter(f for e in ev for f in e["flags"])
-        rows.append(dict(file=p, error=None, records=st["records_seen"], supported=st["normalized"],
+        rows.append(dict(file=p, error=None, records=st["records_seen"], supported=st["normalized"] - st.get("sigma_only", 0),
+                         sigma_only_events=st.get("sigma_only", 0),
                          alerted_events=sum(1 for e in ev if e["flags"]), flags=dict(flags)))
         if i % 25 == 0:
             log(f"  {i}/{len(files)}")
@@ -105,12 +106,21 @@ def main():
     ap.add_argument("--tz", default="+00:00", help="Linux log timezone offset")
     ap.add_argument("--year", type=int, default=2024, help="Linux log year (syslog lines carry none)")
     ap.add_argument("--out", default=os.path.join(C.ROOT, "results", "benign_fp.json"))
+    ap.add_argument("--sigma", default=None, help="also apply the optional Sigma layer with rules from this folder (sigma_layer.py)")
     a = ap.parse_args()
     files = find_files(a.dir, a.linux)
     if not files:
         raise SystemExit(f"No {'text' if a.linux else '.evtx/.xml'} files under {a.dir}")
     t0 = time.time()
-    s = summarise(measure(files, a.linux, a.tz, a.year), a)
+    sigma = None
+    if a.sigma:
+        import sigma_layer
+        sigma = sigma_layer.SigmaRuleSet(a.sigma, "low")
+    s = summarise(measure(files, a.linux, a.tz, a.year, sigma=sigma), a)
+    if sigma is not None:
+        s["sigma_rules"] = sigma.summary()
+        s["note_sigma"] = ("supported_events counts records CP-DFIR normalizes; an alert on a record only a Sigma rule matched is "
+                           "also counted in events_with_alert (numerator), so the rate is an upper bound for the combined layer")
     s["seconds"] = round(time.time() - t0, 1)
     json.dump(s, open(a.out, "w", encoding="utf-8"), indent=1)
     kind = "false-positive rate" if s["is_rate"] else "alerts (NOT a false-positive rate: " + (

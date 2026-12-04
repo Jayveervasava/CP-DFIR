@@ -1,0 +1,287 @@
+{
+ "source": "NextronSystems/evtx-baseline release v0.8.5 assets win10-client, win11-client, win2022-evtx, win7-x86 (repo commit 394bd48); Security, System, PowerShell and Defender channels; Sigma rules SigmaHQ/sigma@d7c9da1",
+ "asserted_benign": true,
+ "n_sources": 4,
+ "is_rate": true,
+ "rules_fingerprint": "662a2f11e7403eb0",
+ "files": 20,
+ "files_unreadable": 0,
+ "records": 35816,
+ "supported_events": 3221,
+ "events_with_alert": 76,
+ "alerts": 77,
+ "event_level_fp_pct": 2.3595,
+ "event_level_ci95_pct": [
+  1.889,
+  2.943
+ ],
+ "files_with_alert": 10,
+ "file_level_fp_pct": 50.0,
+ "file_level_ci95_pct": [
+  29.929,
+  70.071
+ ],
+ "alerts_per_1000_events": 23.91,
+ "by_rule": {
+  "service_installed": 16,
+  "defender_tampering": 15,
+  "password_reset_by_other": 10,
+  "sigma:c43c26be-2e87-46c7-8661-284588c5a53e": 8,
+  "sigma:66b6be3d-55d0-4f47-9855-d69df21740ea": 8,
+  "account_security_weakened": 6,
+  "sigma:acfa2210-0d71-4eeb-b477-afab494d596c": 6,
+  "privilege_group_add": 3,
+  "sigma:02c39d30-02b5-45d2-b435-8aebfe5a8629": 2,
+  "log_cleared": 1,
+  "sigma:100ef69e-3327-481c-8e5c-6d80d9507556": 1,
+  "sigma:1a31b18a-f00c-4061-9900-f735b96c99fc": 1
+ },
+ "per_file": [
+  {
+   "file": "evtx-baseline/win10-client/Microsoft-Windows-PowerShell%4Operational.evtx",
+   "error": null,
+   "records": 121,
+   "supported": 103,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win10-client/Microsoft-Windows-Windows Defender%4Operational.evtx",
+   "error": null,
+   "records": 142,
+   "supported": 48,
+   "sigma_only_events": 0,
+   "alerted_events": 4,
+   "flags": {
+    "defender_tampering": 4
+   }
+  },
+  {
+   "file": "evtx-baseline/win10-client/Security.evtx",
+   "error": null,
+   "records": 3397,
+   "supported": 696,
+   "sigma_only_events": 1,
+   "alerted_events": 15,
+   "flags": {
+    "sigma:c43c26be-2e87-46c7-8661-284588c5a53e": 3,
+    "sigma:66b6be3d-55d0-4f47-9855-d69df21740ea": 3,
+    "password_reset_by_other": 4,
+    "account_security_weakened": 2,
+    "privilege_group_add": 2,
+    "sigma:02c39d30-02b5-45d2-b435-8aebfe5a8629": 1
+   }
+  },
+  {
+   "file": "evtx-baseline/win10-client/System.evtx",
+   "error": null,
+   "records": 919,
+   "supported": 34,
+   "sigma_only_events": 1,
+   "alerted_events": 6,
+   "flags": {
+    "sigma:acfa2210-0d71-4eeb-b477-afab494d596c": 1,
+    "service_installed": 3,
+    "defender_tampering": 1,
+    "log_cleared": 1,
+    "sigma:100ef69e-3327-481c-8e5c-6d80d9507556": 1
+   }
+  },
+  {
+   "file": "evtx-baseline/win10-client/Windows PowerShell.evtx",
+   "error": null,
+   "records": 47,
+   "supported": 0,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win11-client/Microsoft-Windows-PowerShell%4Operational.evtx",
+   "error": null,
+   "records": 234,
+   "supported": 20,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win11-client/Microsoft-Windows-Windows Defender%4Operational.evtx",
+   "error": null,
+   "records": 56,
+   "supported": 37,
+   "sigma_only_events": 0,
+   "alerted_events": 3,
+   "flags": {
+    "defender_tampering": 3
+   }
+  },
+  {
+   "file": "evtx-baseline/win11-client/Security.evtx",
+   "error": null,
+   "records": 4677,
+   "supported": 542,
+   "sigma_only_events": 1,
+   "alerted_events": 13,
+   "flags": {
+    "sigma:c43c26be-2e87-46c7-8661-284588c5a53e": 3,
+    "sigma:66b6be3d-55d0-4f47-9855-d69df21740ea": 3,
+    "password_reset_by_other": 4,
+    "account_security_weakened": 2,
+    "sigma:02c39d30-02b5-45d2-b435-8aebfe5a8629": 1
+   }
+  },
+  {
+   "file": "evtx-baseline/win11-client/System.evtx",
+   "error": null,
+   "records": 571,
+   "supported": 32,
+   "sigma_only_events": 1,
+   "alerted_events": 6,
+   "flags": {
+    "sigma:acfa2210-0d71-4eeb-b477-afab494d596c": 1,
+    "service_installed": 3,
+    "sigma:1a31b18a-f00c-4061-9900-f735b96c99fc": 1,
+    "defender_tampering": 1
+   }
+  },
+  {
+   "file": "evtx-baseline/win11-client/Windows PowerShell.evtx",
+   "error": null,
+   "records": 64,
+   "supported": 0,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win2022-evtx/Microsoft-Windows-PowerShell%4Operational.evtx",
+   "error": null,
+   "records": 42,
+   "supported": 5,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win2022-evtx/Microsoft-Windows-Windows Defender%4Operational.evtx",
+   "error": null,
+   "records": 104,
+   "supported": 73,
+   "sigma_only_events": 0,
+   "alerted_events": 4,
+   "flags": {
+    "defender_tampering": 4
+   }
+  },
+  {
+   "file": "evtx-baseline/win2022-evtx/Security.evtx",
+   "error": null,
+   "records": 22085,
+   "supported": 1371,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win2022-evtx/System.evtx",
+   "error": null,
+   "records": 1663,
+   "supported": 18,
+   "sigma_only_events": 4,
+   "alerted_events": 7,
+   "flags": {
+    "sigma:acfa2210-0d71-4eeb-b477-afab494d596c": 4,
+    "service_installed": 2,
+    "defender_tampering": 1
+   }
+  },
+  {
+   "file": "evtx-baseline/win2022-evtx/Windows PowerShell.evtx",
+   "error": null,
+   "records": 54,
+   "supported": 0,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win7-x86/Microsoft-Windows-PowerShell%4Operational.evtx",
+   "error": null,
+   "records": 0,
+   "supported": 0,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win7-x86/Microsoft-Windows-Windows Defender%4Operational.evtx",
+   "error": null,
+   "records": 0,
+   "supported": 0,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  },
+  {
+   "file": "evtx-baseline/win7-x86/Security.evtx",
+   "error": null,
+   "records": 375,
+   "supported": 218,
+   "sigma_only_events": 0,
+   "alerted_events": 9,
+   "flags": {
+    "sigma:c43c26be-2e87-46c7-8661-284588c5a53e": 2,
+    "sigma:66b6be3d-55d0-4f47-9855-d69df21740ea": 2,
+    "privilege_group_add": 1,
+    "account_security_weakened": 2,
+    "password_reset_by_other": 2
+   }
+  },
+  {
+   "file": "evtx-baseline/win7-x86/System.evtx",
+   "error": null,
+   "records": 1186,
+   "supported": 24,
+   "sigma_only_events": 0,
+   "alerted_events": 9,
+   "flags": {
+    "service_installed": 8,
+    "defender_tampering": 1
+   }
+  },
+  {
+   "file": "evtx-baseline/win7-x86/Windows PowerShell.evtx",
+   "error": null,
+   "records": 79,
+   "supported": 0,
+   "sigma_only_events": 0,
+   "alerted_events": 0,
+   "flags": {}
+  }
+ ],
+ "caveats": [
+  "Event-level interval treats events as independent; events on one host are correlated, so it is too narrow.",
+  "Result is valid only for the data set used (OS, roles, volume); it is not a general false-positive rate.",
+  "Clean-install baselines contain little user/admin activity; enterprise noise is likely higher."
+ ],
+ "sigma_rules": {
+  "rules_dir": "SigmaHQ/sigma@d7c9da1: rules/windows",
+  "loaded": 2402,
+  "skipped": {
+   "below level": 10,
+   "category file_access": 7,
+   "category file_rename": 1,
+   "category sysmon_error": 1,
+   "no logsource": 1,
+   "service applocker": 2,
+   "service security-mitigations": 2,
+   "service smbserver-connectivity": 1
+  },
+  "fingerprint": "69aaacca44cfdd03",
+  "min_level": "low"
+ },
+ "note_sigma": "supported_events counts records CP-DFIR normalizes; an alert on a record only a Sigma rule matched is also counted in events_with_alert (numerator), so the rate is an upper bound for the combined layer",
+ "seconds": 208.2
+}

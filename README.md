@@ -396,6 +396,35 @@ setup. These are lab installations, so this is a lower bound, not a production f
 *credential_dump_tool* but the label asks for *lsass_access*, so it counts as a MISS), renamed regsvr32, msxsl, Security 4656/4663
 object-access LSASS, and TeamViewer memory dump.
 
+### 4c. Optional Sigma layer (`sigma_layer.py`)
+
+CP-DFIR's own rules are few and cover three platforms. For Windows logs, the community [Sigma](https://github.com/SigmaHQ/sigma)
+rules can be added as a second detection layer: `python main.py analyze --input DIR --sigma PATH/TO/sigma/rules/windows`
+(or the case setting `sigma_rules_dir`, or the `DFIR_SIGMA_RULES` environment variable). The rules are parsed with pySigma and
+evaluated directly on the event fields (no SIEM needed). Every hit becomes a flag `sigma:<rule id>` on the event, with the rule's
+ATT&CK tags, so it joins the same entity graph, incidents, custody ledger and Merkle proofs as CP-DFIR's own rules. A record that
+CP-DFIR's normaliser does not model but a Sigma rule matches is kept as a `sigma_detection` event instead of being ignored.
+The layer is off unless a rules folder is given; all other results in this README are without it.
+
+Run on the same 117 in-scope held-out samples as Table 8, with SigmaHQ rules at commit `d7c9da1` (the commit used for Chainsaw),
+2,402 of 2,427 Windows rules loaded (skipped: correlation rules, informational level, log sources without a Windows channel),
+alerts at level low or above. Brackets are 95% Wilson intervals.
+
+| Configuration | Alerted | Correct technique or parent | Exact technique |
+|---|---|---|---|
+| CP-DFIR frozen rules only (Table 8) | 36 (30.8%) | 26 (22.2%) | 24 (20.5%) |
+| Sigma layer only | 65 (55.6%; 47-64%) | 39 (33.3%; 25-42%) | 37 (31.6%; 24-41%) |
+| **CP-DFIR frozen rules + Sigma layer** | **73 (62.4%; 53-71%)** | **54 (46.2%; 37-55%)** | **50 (42.7%; 34-52%)** |
+| CP-DFIR current rules + Sigma layer (post-hoc, see 4b) | 87 (74.4%; 66-81%) | 77 (65.8%; 57-74%) | 73 (62.4%; 53-71%) |
+
+The frozen + Sigma row unites, per sample, the stored frozen v1.1 result with the Sigma layer; the Sigma rules were used
+unmodified, and neither the rules nor the layer's code were tuned on these samples. Caveats as in Table 8: the samples come from
+the Hayabusa collection, so some Sigma rules may have been written with them in view. On the clean evtx-baseline hosts the
+combined layer raised alerts on 76 of 3,221 supported events (2.4%, 95% CI 1.9-2.9%; CP-DFIR alone 1.6%), mostly low-level group
+membership and local-user rules during setup. Files: `results/sigma_heldout.json`, `results/sigma_heldout_per_sample.csv`,
+`results/benign_fp_evtx_baseline_sigma.json`. Reproduce: `python scripts/sigma_heldout.py --sigma DIR --source "SigmaHQ/sigma@d7c9da1"`
+and `python scripts/benign_fp.py --dir DIR --assert-benign --n-sources 4 --sigma RULES_DIR`.
+
 ---
 
 ## 5. What is NOT measured (limitations)

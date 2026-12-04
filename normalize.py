@@ -109,7 +109,15 @@ def _windows_chunks(path):
             yield chunk
 
 
-def parse_windows(path):
+def _sigma_hits(sigma, channel, eid, data, provider, host):
+    if sigma is None:
+        return []
+    hits = sigma.match(channel or "Security", eid, data, {"EventID": eid, "Channel": channel or "Security", "Provider_Name": provider, "Computer": host})
+    return [dict(id=h["id"], title=h["title"], level=h["level"], techniques=h["techniques"]) for h in hits]
+
+
+def parse_windows(path, sigma=None):
+    """sigma: optional sigma_layer.SigmaRuleSet; its hits are attached to the event (see sigma_layer.py)."""
     ev, st = [], dict(records_seen=0, normalized=0, ignored=0, errors=0)
     fname = os.path.basename(path)
     for n, chunk in enumerate(_windows_chunks(path), 1):
@@ -141,6 +149,7 @@ def parse_windows(path):
         e = _blank()
         e.update(source="windows", host=host, time_utc=_fmt(dt), epoch=dt.timestamp(),
                  source_file=fname, line_ref=n, raw=f"{channel or 'Security'} EventID {eid}")
+        hits = _sigma_hits(sigma, channel, eid, data, provider, host)
         sec = channel == "Security"
         sid = lambda k: (data.get(k) or "").lower() or None      # logon ids: compare case-insensitively
         if sec and eid == 4625:
@@ -232,12 +241,22 @@ def parse_windows(path):
                      detail=" ".join(v for v in data.values() if v)[:2000])
         elif channel == "Microsoft-Windows-PowerShell/Operational" and eid == 4104:
             e.update(event_type="script_block", target="PowerShell", outcome="success", detail=(data.get("ScriptBlockText") or "")[:2000])
+        elif hits:
+            # a record CP-DFIR does not model, but a Sigma rule matched it: keep it as a generic detection event
+            st["sigma_only"] = st.get("sigma_only", 0) + 1
+            e.update(event_type="sigma_detection", user=data.get("TargetUserName") or data.get("SubjectUserName") or data.get("User"),
+                     src_ip=_ip(data.get("IpAddress") or data.get("SourceAddress") or data.get("SourceIp")),
+                     target=hits[0]["title"], outcome="success", detail=f"{channel or provider} event {eid}",
+                     extra={"sigma_fields": {k: v[:300] for k, v in list(data.items())[:40] if v}})
         else:
             st["ignored"] += 1
             key = f"{channel or provider or 'unknown'}|{eid}"
             st.setdefault("ignored_ids", {})
             st["ignored_ids"][key] = st["ignored_ids"].get(key, 0) + 1
             continue
+        if hits:
+            e["sigma"] = hits
+            st["sigma_hits"] = st.get("sigma_hits", 0) + 1
         ev.append(e)
         st["normalized"] += 1
     return ev, st
@@ -546,14 +565,23 @@ def normalize_case(evidence_dir, cfg, on_file=None):
     events, stats = [], {}
     win_files = [f for f in sorted(os.listdir(evidence_dir)) if f == "windows_security.xml" or f.lower().endswith(".evtx")] \
         if os.path.isdir(evidence_dir) else []
+    sigma = None
+    if win_files:
+        import sigma_layer
+        d = sigma_layer.rules_dir_from(cfg)
+        sigma = sigma_layer.load(d, cfg.get("sigma_min_level", "low")) if d else None
     for i, f in enumerate(win_files, 1):
-        e, s = parse_windows(os.path.join(evidence_dir, f))
+        e, s = parse_windows(os.path.join(evidence_dir, f), sigma=sigma)
         events += e
         if on_file:
             on_file(f, s["records_seen"], i, len(win_files))
         agg = stats.setdefault("windows", dict(records_seen=0, normalized=0, ignored=0, errors=0))
-        for k in agg:
+        for k in ("records_seen", "normalized", "ignored", "errors"):
             agg[k] += s[k]
+        if sigma is not None:
+            for k in ("sigma_hits", "sigma_only"):
+                agg[k] = agg.get(k, 0) + s.get(k, 0)
+            agg["sigma_rules"] = sigma.summary()
     p = os.path.join(evidence_dir, "auth.log")
     if os.path.exists(p):
         e, s = parse_linux(p, cfg.get("linux_timezone_offset", "+05:30"), cfg.get("linux_log_year", 2026))

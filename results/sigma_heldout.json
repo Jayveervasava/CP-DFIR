@@ -1,0 +1,104 @@
+{
+ "samples": 117,
+ "sigma_source": "SigmaHQ/sigma@d7c9da1",
+ "sigma_rules": {
+  "rules_dir": "SigmaHQ/sigma@d7c9da1: rules/windows",
+  "loaded": 2402,
+  "skipped": {
+   "below level": 10,
+   "category file_access": 7,
+   "category file_rename": 1,
+   "category sysmon_error": 1,
+   "no logsource": 1,
+   "service applocker": 2,
+   "service security-mitigations": 2,
+   "service smbserver-connectivity": 1
+  },
+  "fingerprint": "69aaacca44cfdd03",
+  "min_level": "low"
+ },
+ "seconds": 62.8,
+ "frozen_reference": {
+  "alerted": 36,
+  "exact": 24,
+  "parent": 26
+ },
+ "sigma_only": {
+  "alerted": {
+   "count": 65,
+   "pct": 55.6,
+   "ci95": [
+    47,
+    64
+   ]
+  },
+  "parent": {
+   "count": 39,
+   "pct": 33.3,
+   "ci95": [
+    25,
+    42
+   ]
+  },
+  "exact": {
+   "count": 37,
+   "pct": 31.6,
+   "ci95": [
+    24,
+    41
+   ]
+  }
+ },
+ "frozen_plus_sigma": {
+  "alerted": {
+   "count": 73,
+   "pct": 62.4,
+   "ci95": [
+    53,
+    71
+   ]
+  },
+  "parent": {
+   "count": 54,
+   "pct": 46.2,
+   "ci95": [
+    37,
+    55
+   ]
+  },
+  "exact": {
+   "count": 50,
+   "pct": 42.7,
+   "ci95": [
+    34,
+    52
+   ]
+  }
+ },
+ "current_plus_sigma": {
+  "alerted": {
+   "count": 87,
+   "pct": 74.4,
+   "ci95": [
+    66,
+    81
+   ]
+  },
+  "parent": {
+   "count": 77,
+   "pct": 65.8,
+   "ci95": [
+    57,
+    74
+   ]
+  },
+  "exact": {
+   "count": 73,
+   "pct": 62.4,
+   "ci95": [
+    53,
+    71
+   ]
+  }
+ }
+}

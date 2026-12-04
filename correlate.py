@@ -462,10 +462,20 @@ def detect(events, cfg):
         for h in _burst(grp, config.BULK_SECRETS_MIN, config.BULK_SECRETS_WINDOW_MIN * 60):
             _flag(h, "secrets_bulk_retrieval")
 
+    # optional Sigma layer (sigma_layer.py): each matched community rule becomes a flag "sigma:<rule id>"
+    for e in events:
+        for h in e.get("sigma") or ():
+            f = "sigma:" + h["id"]
+            if f not in FLAGS:
+                FLAGS[f] = ((h["techniques"] or [""])[0], f"Sigma: {h['title']}", "high" if h["level"] in ("high", "critical") else "medium")
+            _flag(e, f)
     for e in events:
         rank = [FLAGS[f][2] for f in e["flags"]]
         e["severity"] = "high" if "high" in rank else ("medium" if rank else "info")
-        e["techniques"] = sorted({FLAGS[f][0] for f in e["flags"]})
+        techs = {FLAGS[f][0] for f in e["flags"]}
+        for h in e.get("sigma") or ():
+            techs.update(h["techniques"])
+        e["techniques"] = sorted(t for t in techs if t)
     return bf_ips | policy_ips
 
 
@@ -685,7 +695,7 @@ def build_incidents(events, cfg, untrusted_ips):
             platforms=platforms, cross_platform=len(platforms) > 1, event_ids=[e["event_id"] for e in evs],
             event_count=len(evs), alert_count=sum(1 for e in evs if e["flags"]), severity="High" if high else "Medium",
             entities=[dict(id=n, kind=sub.nodes[n]["kind"], platforms=sorted(sub.nodes[n]["sources"]), events=sub.nodes[n]["events"]) for n in sub.nodes],
-            links=links, stages=stage_rows, techniques=sorted({r["technique"] for r in stage_rows}),
+            links=links, stages=stage_rows, techniques=sorted({r["technique"] for r in stage_rows if r["technique"]}),
         ))
     incidents.sort(key=lambda i: i["start_epoch"])
     for n, inc in enumerate(incidents, 1):
@@ -710,4 +720,4 @@ def correlate(events, cfg):
         for f in e["flags"]:
             fired[f] += 1
     return dict(incidents=incidents, graph=G, unlinked_alerts=[e["event_id"] for e in unlinked],
-                alert_events=sum(1 for e in events if e["flags"]), rules_fired=dict(fired), rule_count=len(FLAGS))
+                alert_events=sum(1 for e in events if e["flags"]), rules_fired=dict(fired), rule_count=len([f for f in FLAGS if not f.startswith("sigma:")]))

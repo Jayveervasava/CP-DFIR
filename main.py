@@ -5,7 +5,8 @@
   python main.py real-eval                 validation on REAL public data (downloads ~44 MB the first time) -> results/
   python main.py tamper-demo               show tampering being detected
   python main.py analyze --input DIR       analyse your own evidence (windows_security.xml or *.evtx, auth.log, cloudtrail.json,
-                                           host/ and cloud/ folders, optional case_config.json)
+                                           host/ and cloud/ folders, optional case_config.json);
+                                           add --sigma DIR to also apply Sigma rules to the Windows logs
   python main.py triage                    collect live evidence from THIS computer, analyse it and open the report
   python main.py collect-host --out DIR    only collect live host evidence (no analysis)
   python main.py collect-live --out DIR    export this Windows computer's Security log (run as Administrator)
@@ -155,6 +156,11 @@ def cmd_analyze(a):
     cfg = config.load_case_config(a.config or os.path.join(src, "case_config.json"))
     if not (a.config or os.path.exists(os.path.join(src, "case_config.json"))):
         print("Note: no case_config.json found; using defaults (Linux time zone +05:30, year 2026, no credential inventory).")
+    if a.sigma:
+        if not os.path.isdir(a.sigma):
+            print(f"Sigma rules folder not found: {a.sigma}")
+            return 1
+        cfg["sigma_rules_dir"] = os.path.abspath(a.sigma)
     name = a.name or cfg.get("case_id", "CASE")
     ctx = pipeline.run_case(src, os.path.join("cases", name), cfg, key=_key(a))
     _summary(ctx)
@@ -300,6 +306,7 @@ def main():
     p.add_argument("--input", required=True)
     p.add_argument("--config")
     p.add_argument("--name")
+    p.add_argument("--sigma", help="folder of Sigma rules (e.g. a SigmaHQ clone's rules/windows) applied as an extra Windows detection layer")
     for name, fn in (("triage", cmd_triage), ("collect-host", cmd_collect_host)):
         p = p_(name, fn, key=(name == "triage"), opener=(name == "triage"))
         p.add_argument("--out", default=None if name == "triage" else "live_host")
