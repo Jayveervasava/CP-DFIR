@@ -42,7 +42,7 @@ use `--extra "..."` for version-specific flags, `--tool-version` if the version 
 ```
 python scripts/table8.py
 ```
-Output `results/table8.csv` and `results/table8.md`. A tool with no per-sample file is printed as **UNTESTED, run on laptop**.
+Output `results/table8.csv` and `results/table8.md`. A tool with no per-sample file is shown as not run, so no number is ever invented. Both tools were run on 12 Nov 2026; see `results/table8.md`.
 
 Per-sample file (`results/table8/<tool>_per_sample.csv`), one row per one of the 117 samples:
 

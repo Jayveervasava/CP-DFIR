@@ -1,4 +1,4 @@
-"""Run Chainsaw on the 117 in-scope held-out samples, one file at a time.  *** UNTESTED: run on the laptop ***
+"""Run Chainsaw on the 117 in-scope held-out samples, one file at a time (run on the author's laptop, 12 Nov 2026).
 
 Needs: chainsaw binary + its mappings/ folder, a clone of SigmaHQ/sigma (see scripts/README.md), and the held-out samples
 (download: python -c "import heldout; heldout.fetch('.')" -> real_data/heldout/).  Nothing here was run against a real Chainsaw.

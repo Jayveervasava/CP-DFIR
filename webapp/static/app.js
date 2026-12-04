@@ -46,7 +46,7 @@ const reanOn = () => {
   if (c && typeof c.can_reanalyse === "boolean") return c.can_reanalyse;
   return !S.sess || S.sess.can_reanalyse !== false;
 };
-const REPO = "https://github.com/jayveervasava/DFIR-Framework-WebApp";
+const REPO = "https://github.com/jayveervasava/CP-DFIR";
 const TITLE = "A Scalable Cross-Platform DFIR Framework for Automated Evidence Collection, Correlation, and Cloud Forensic Investigation";
 
 /* ---------------------------------------------------------------- state & api */

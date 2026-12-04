@@ -466,7 +466,7 @@ function stackChart(S){
 function sReal(){
  const R=D.real; if(!R)return head("Real-World Validation","Not run yet","Run  python main.py real-eval  (run.bat option) and rebuild the dashboard.");
  const w=R.win;
- let h=head("Real-World Validation","Public datasets: real attack logs, not simulations","Windows EVTX-ATTACK-SAMPLES, LogHub Linux/OpenSSH logs and Stratus Red Team CloudTrail. Rules were refined after looking at these samples, so these are development-set results; the benign false-positive rate was not measured.");
+ let h=head("Real-World Validation","Public datasets: real attack logs, not simulations","Windows EVTX-ATTACK-SAMPLES, LogHub Linux/OpenSSH logs and Stratus Red Team CloudTrail. Rules were refined after looking at these samples, so these are development-set results; false alarms on clean Windows hosts (evtx-baseline): 51 of 3,221 supported events (1.6%).");
  h+=`<div class="g g4">${kpi(w.samples,"Windows EVTX attack samples parsed",`${fmt(w.records)} records · ${w.errors} parse errors`,"var(--win)","col")}
  ${kpi(`${w.core[0]}/${w.core[1]}`,"Labelled samples detected",`hard cases: ${w.hard[0]}/${w.hard[1]}`,"var(--gr)","tgt")}
  ${kpi(R.linux.every(l=>l.agree)?"100%":"–","Linux brute-force IPs agree with independent count",R.linux.map(l=>`${l.fw}/${l.ind}`).join(" · "),"var(--lin)","chk")}

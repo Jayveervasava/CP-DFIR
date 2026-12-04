@@ -1,6 +1,6 @@
 # CP-DFIR: Cross-Platform DFIR Framework
 
-[![tests](https://github.com/jayveervasava/DFIR-Framework-WebApp/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveervasava/DFIR-Framework-WebApp/actions/workflows/tests.yml)
+[![tests](https://github.com/jayveervasava/CP-DFIR/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveervasava/CP-DFIR/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23973650.svg)](https://doi.org/10.5281/zenodo.23973650)
 ![version](https://img.shields.io/badge/version-1.3-blue.svg)
@@ -86,8 +86,8 @@ written after looking at the gaps in that collection, so their re-run is shown o
 Requirements: Python 3.12 or newer (the hosted demo uses 3.13).
 
 ```bash
-git clone https://github.com/jayveervasava/DFIR-Framework-WebApp.git
-cd DFIR-Framework-WebApp
+git clone https://github.com/jayveervasava/CP-DFIR.git
+cd CP-DFIR
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -137,18 +137,18 @@ All numbers and figures come from the real outputs in `results/` and `cases/`; n
 | Tamper-detection demo | `python main.py tamper-demo` | console output |
 | Dashboard with all figures (the development vs held-out detection bars are in the Real-World Validation section) | `python make_dashboard.py` | `results/dashboard.html` |
 | Table 8, step 1: download the held-out samples (needs internet) | `python -c "import heldout; heldout.fetch('.')"` | `real_data/heldout/` |
-| Table 8, step 2: Chainsaw on the 117 in-scope held-out samples (**UNTESTED, run on laptop**; needs the Chainsaw binary and a Sigma clone, see `scripts/README.md`) | `python scripts/run_chainsaw.py --chainsaw PATH --sigma DIR --mapping FILE` | `results/table8/chainsaw_per_sample.csv`, `chainsaw_meta.json` |
-| Table 8, step 3: Hayabusa on the same 117 samples (**UNTESTED, run on laptop**) | `python scripts/run_hayabusa.py --hayabusa PATH` | `results/table8/hayabusa_per_sample.csv`, `hayabusa_meta.json` |
-| Table 8, step 4: build the table (CP-DFIR frozen v1.1 row + both tools; a tool without results is shown as UNTESTED) | `python scripts/table8.py` | `results/table8.csv`, `results/table8.md` |
+| Table 8, step 2: Chainsaw on the 117 in-scope held-out samples (needs the Chainsaw binary and a Sigma clone, see `scripts/README.md`; result in Section 4b) | `python scripts/run_chainsaw.py --chainsaw PATH --sigma DIR --mapping FILE` | `results/table8/chainsaw_per_sample.csv`, `chainsaw_meta.json` |
+| Table 8, step 3: Hayabusa on the same 117 samples (needs the Hayabusa binary; result in Section 4b) | `python scripts/run_hayabusa.py --hayabusa PATH` | `results/table8/hayabusa_per_sample.csv`, `hayabusa_meta.json` |
+| Table 8, step 4: build the table (CP-DFIR frozen v1.1 row + both tools) | `python scripts/table8.py` | `results/table8.csv`, `results/table8.md` |
 | Check the Table 8 parsers on made-up fixtures (does not run the real tools) | `python scripts/table8.py --selftest` | console output |
-| False alarms on benign logs (**not measured yet**: needs a labelled real benign log set, see `scripts/README.md`) | `python scripts/benign_fp.py --dir DIR --assert-benign --n-sources N --source "NAME@COMMIT"` | `results/benign_fp.json` |
+| False alarms on benign logs (NextronSystems evtx-baseline: clean Windows 7, 10, 11 and Server 2022 hosts; result in Section 4b) | `python scripts/benign_fp.py --dir DIR --assert-benign --n-sources N --source "NAME@COMMIT"` | `results/benign_fp_evtx_baseline.json` |
 | Unit and integration tests | `python -m pytest tests -v` | console output |
 
 The frozen held-out result that the paper reports is `results/heldout_frozen_v1.1.json` (rule fingerprint `804638ca9a700716`).
 Downloaded datasets are not stored in the repository; they are fetched into `real_data/` on first use.
 Timings in the scalability table depend on the machine; the shipped `results/scalability.csv` was produced on the author's computer.
 
-Not yet measured, and therefore not in the paper's numbers: Chainsaw and Hayabusa on the 117 samples, and the false-positive rate on real benign logs (the single-host result in Section 3b is one data point, not a rate).
+The Table 8 comparison with Chainsaw and Hayabusa and the benign false-alarm test were run on the author's laptop on 12 November 2026; their outputs are in `results/table8/`, `results/table8.md` and `results/benign_fp_evtx_baseline.json`.
 
 ---
 
@@ -372,6 +372,26 @@ PowerShell, log clearing) are caught well. Most EVTX-to-MITRE-Attack samples use
 a development set too); closing them needs new parsers and rules and then another unseen set. 15 files (1,681 records) cannot be
 decoded because of a `python-evtx` 0.8 NullTypeNode bug; they are counted, not hidden. Run: `python main.py real-eval` (the held-out run is part of it).
 
+**Comparison with Hayabusa and Chainsaw (same 117 in-scope samples, Table 8 of the paper).** Both tools were run on the
+author's laptop on 12 November 2026. Alert = at least one detection at level low or above; correct = an ATT&CK identifier in the
+rule tags matches the label or its parent technique. Brackets are 95% Wilson intervals.
+
+| Tool (rule set) | Alerted | Correct technique or parent | Exact technique |
+|---|---|---|---|
+| CP-DFIR, frozen rules (57 rules, v1.1) | 36 (30.8%; 23-40%) | 26 (22.2%; 16-31%) | 24 (20.5%; 14-29%) |
+| Chainsaw 2.12.0 with Sigma rules (commit d7c9da1) | 53 (45.3%; 37-54%) | 43 (36.8%; 29-46%) | 40 (34.2%; 26-43%) |
+| Hayabusa 3.6.0 with Hayabusa rules (commit 58f8f14) | 76 (65.0%; 56-73%) | 48 (41.0%; 33-50%) | 44 (37.6%; 29-47%) |
+| Any of the three tools | - | 60 (51.3%) | - |
+
+Both tools detect more Windows techniques than CP-DFIR, as expected for thousands of community rules against 57 rules spread over
+Windows, Linux and AWS. CP-DFIR found the correct technique on 6 samples that both other tools missed. The samples come from the
+Hayabusa collection, so Hayabusa and Sigma rules may have been written with them in view. Files: `results/table8.md`, `results/table8/`.
+
+**False alarms on benign logs.** With the current rules (fingerprint `5d6349a6`) on the Security, System, PowerShell and Defender
+logs of four clean hosts from NextronSystems evtx-baseline (Windows 7, 10, 11 and Server 2022), 51 of 3,221 supported events
+(1.6%, 95% CI 1.2-2.1%) raised an alert, mostly service installations and Defender configuration changes made during software
+setup. These are lab installations, so this is a lower bound, not a production false-positive rate. File: `results/benign_fp_evtx_baseline.json`.
+
 **Still missed (marked MISS in the report):** rdrleakdiag LSASS dump (the sample has no LSASS-access event; the command line triggers
 *credential_dump_tool* but the label asks for *lsass_access*, so it counts as a MISS), renamed regsvr32, msxsl, Security 4656/4663
 object-access LSASS, and TeamViewer memory dump.
@@ -380,7 +400,7 @@ object-access LSASS, and TeamViewer memory dump.
 
 ## 5. What is NOT measured (limitations)
 
-1. **False-positive rate on real benign traffic** was not measured: no labelled real benign log was available.
+1. **False alarms were measured only on clean lab installations** (NextronSystems evtx-baseline: 51 of 3,221 supported events, 1.6%), not on production systems, so the false-positive rate in real environments is still unknown.
 2. **Correlation on a real multi-platform incident** was not measured: no public dataset contains real Windows, Linux and AWS logs of one incident. Cross-platform correlation was evaluated only on **simulated** scenarios.
 3. The detection rules were written **after looking at real samples**, so the labelled EVTX-ATTACK-SAMPLES results are a development set. Section 4b therefore tests the frozen rules on **320 unseen samples**, where the correct technique is found in **22.2%** of in-scope samples. That is the honest baseline.
 4. Sample labels were taken from file names (the author's reading), not from official per-rule labels of the dataset.
@@ -448,7 +468,7 @@ To cite all versions (this DOI always resolves to the latest release), use [10.5
   version = {1.3},
   year    = {2026},
   doi     = {10.5281/zenodo.23973650},
-  url     = {https://github.com/jayveervasava/DFIR-Framework-WebApp}
+  url     = {https://github.com/jayveervasava/CP-DFIR}
 }
 ```
 

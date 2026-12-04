@@ -1,4 +1,4 @@
-"""Run Hayabusa (csv-timeline) on the 117 in-scope held-out samples, one file at a time.  *** UNTESTED: run on the laptop ***
+"""Run Hayabusa (csv-timeline) on the 117 in-scope held-out samples, one file at a time (run on the author's laptop, 12 Nov 2026).
 
 Needs: hayabusa binary with its rules/ folder (hayabusa update-rules), and the held-out samples (download: python -c "import heldout; heldout.fetch('.')").
 Hayabusa looks for its rules/config relative to its own folder, so the script runs it with that folder as working directory.
