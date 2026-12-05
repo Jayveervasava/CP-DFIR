@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/jayveervasava/CP-DFIR/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveervasava/CP-DFIR/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23973650.svg)](https://doi.org/10.5281/zenodo.23973650)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23973649.svg)](https://doi.org/10.5281/zenodo.23973649)
 ![version](https://img.shields.io/badge/version-1.4-blue.svg)
 
 **A Scalable Cross-Platform DFIR Framework for Automated Evidence Collection, Correlation, and Cloud Forensic Investigation**
@@ -499,7 +499,7 @@ events; anomaly-based detection; Azure and GCP; Docker and Kubernetes; a blockch
 
 ## How to cite
 
-If you use CP-DFIR, please cite the software archive on Zenodo: v1.3 is [10.5281/zenodo.23973650](https://doi.org/10.5281/zenodo.23973650).
+If you use CP-DFIR, please cite the software archive on Zenodo: the version used in the paper, v1.4, is [10.5281/zenodo.24847064](https://doi.org/10.5281/zenodo.24847064); v1.3 is [10.5281/zenodo.23973650](https://doi.org/10.5281/zenodo.23973650).
 To cite all versions (this DOI always resolves to the latest release), use [10.5281/zenodo.23973649](https://doi.org/10.5281/zenodo.23973649).
 
 ```bibtex
@@ -508,7 +508,7 @@ To cite all versions (this DOI always resolves to the latest release), use [10.5
   title   = {CP-DFIR: Cross-Platform DFIR Framework},
   version = {1.3},
   year    = {2026},
-  doi     = {10.5281/zenodo.23973650},
+  doi     = {10.5281/zenodo.24847064},
   url     = {https://github.com/jayveervasava/CP-DFIR}
 }
 ```
