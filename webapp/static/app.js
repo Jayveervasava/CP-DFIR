@@ -853,7 +853,7 @@ function eOverview(D) {
   ${kpi(K.rules, "ATT&amp;CK-mapped detection rules", `${K.techs} techniques · 6 rule families`, "var(--am)", "mit")}</div>
   <div class="g g3" style="margin-top:16px"><div class="card"><h3><i>${ic("col", 15)}</i>Evidence by platform · scenario S1</h3>${s1 ? donut(s1.sources, "events") : ""}<div class="note" style="margin-top:10px">One timeline, one schema, one incident.</div></div>
   <div class="card"><h3><i>${ic("tgt", 15)}</i>F1 score per scenario</h3>${D.scen.map(s => `<div style="display:grid;grid-template-columns:92px 1fr 48px;gap:10px;align-items:center;margin:9px 0" data-tip="<b>${esc(s.name)}</b><br>${esc(s.desc)}<br>P ${pct(s.p)} · R ${pct(s.r)} · incidents ${s.found}/${s.exp}"><span class="mono" style="font-size:12px">${esc(s.name)}</span>${hbar(s.f1, f1c(s.f1))}<b class="mono" style="color:${f1c(s.f1)}">${f3(s.f1)}</b></div>`).join("")}</div>
-  <div class="card"><h3><i>${ic("ov", 15)}</i>Framework at a glance</h3>${row2("Evidence sources", "Windows · Linux · AWS · Host")}${row2("Common event schema", "38 types · UTC")}
+  <div class="card"><h3><i>${ic("ov", 15)}</i>Framework at a glance</h3>${row2("Evidence sources", "Windows · Linux · AWS · Host")}${row2("Common event schema", "39 types · UTC")}
   ${row2("Cloud misconfigurations found", ce ? `${ce.ft}/${ce.et}` : "–", "var(--gr)")}${row2("Cloud API calls", ce ? `${ce.ops} · read-only` : "–")}${row2("Hard cases S5 · F1", f3(K.s5), "var(--am)")}
   ${row2("Real EVTX samples parsed", D.real ? `${D.real.win.samples} · ${D.real.win.errors} errors` : "–")}</div></div>
   <div class="card" style="margin-top:16px"><h3><i>${ic("col", 15)}</i>Five collectors, one forensically sound acquisition</h3>
