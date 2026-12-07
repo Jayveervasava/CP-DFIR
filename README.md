@@ -242,7 +242,7 @@ Command line: `python main.py triage | collect-host | demo | evaluate | real-eva
 | Reporting | `report.py` | Self-contained HTML report (no internet or JavaScript needed) |
 | Evaluation | `evaluate.py`, `generate_data.py` | Simulated scenarios with ground truth, tampering tests, scalability |
 | Real-data validation | `realdata.py` | Tests on **real** public logs (section 4) |
-| Tests | `tests/` | 105 tests: real processes and sockets (Linux), AWS collectors (botocore Stubber validated against the AWS service model), SSH collector (fake runner), parsers, rules, custody, hosted-console privacy, collector package integrity, pseudonymisation, held-out labels, Merkle trees and proofs (including tampered and malformed proofs) |
+| Tests | `tests/` | 117 tests: Sigma layer, Linux rules, real processes and sockets (Linux), AWS collectors (botocore Stubber validated against the AWS service model), SSH collector (fake runner), parsers, rules, custody, hosted-console privacy, collector package integrity, pseudonymisation, held-out labels, Merkle trees and proofs (including tampered and malformed proofs) |
 
 **Supported inputs**
 
@@ -506,7 +506,7 @@ To cite all versions (this DOI always resolves to the latest release), use [10.5
 @software{vasava_cpdfir_2026,
   author  = {Vasava, Jayveer},
   title   = {CP-DFIR: Cross-Platform DFIR Framework},
-  version = {1.3},
+  version = {1.4},
   year    = {2026},
   doi     = {10.5281/zenodo.24847064},
   url     = {https://github.com/jayveervasava/CP-DFIR}

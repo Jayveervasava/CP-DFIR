@@ -81,5 +81,5 @@ python scripts/benign_fp.py --dir D:\logs\linux --linux --assert-benign --n-sour
 ```
 It reports alerted events / supported events with a Wilson 95% interval, files with an alert, alerts per 1,000 events and the rules that fired
 (read every one: each is a false positive or a missing label). It prints the word "rate" only with `--assert-benign` and `--n-sources >= 2`;
-otherwise it says the result is not a false-positive rate. It uses the **current** rules (v1.3, fingerprint printed), not the frozen v1.1 rules.
+otherwise it says the result is not a false-positive rate. It uses the **current** rules (fingerprint printed), not the frozen v1.1 rules.
 Output `results/benign_fp.json`.
