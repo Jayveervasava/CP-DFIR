@@ -1,0 +1,51 @@
+1
+00:00:00,500 --> 00:00:11,928
+This is CP-DFIR, a cross-platform digital forensics framework. It joins evidence from Windows, Linux and AWS into one attack timeline.
+
+2
+00:00:13,230 --> 00:00:22,548
+Work starts with a case. This demo case holds a simulated attack that moves from a Windows server, to a Linux host, to the cloud.
+
+3
+00:00:23,850 --> 00:00:33,078
+Nine evidence files are loaded. Each original is stored read-only, and its SHA-256 hash is recorded at intake.
+
+4
+00:00:34,380 --> 00:00:45,092
+The framework normalises 268 events, runs 74 detection rules, and finds one high-severity incident across all three platforms.
+
+5
+00:00:46,390 --> 00:00:56,783
+The entity graph shows how the evidence was linked. The attacker's address leads to a stolen credential file, and that file leads to an AWS access key.
+
+6
+00:00:58,080 --> 00:01:09,573
+The timeline puts all three platforms on one clock. Below it, the attack story lists every step, from the first brute force to the bulk download from cloud storage.
+
+7
+00:01:10,870 --> 00:01:17,178
+Every rule maps to a MITRE ATT&CK technique. Thirteen techniques were seen in this case.
+
+8
+00:01:18,480 --> 00:01:25,358
+Every event can be traced back to its source. Here is the exact line in the original log file.
+
+9
+00:01:26,660 --> 00:01:31,484
+Each step is also written to a signed, hash-chained custody ledger.
+
+10
+00:01:32,780 --> 00:01:42,813
+Now one line is added to an evidence file. Verification catches it at once. Tampering detected, and it names the file that changed.
+
+11
+00:01:44,110 --> 00:01:50,388
+Finally, the case is exported as a forensic report with a summary and suggested next steps.
+
+12
+00:01:51,690 --> 00:02:09,786
+All 30 tampering attempts were detected. On 117 unseen real samples it named the correct technique for 22.2%, or 46.2% with Sigma rules. Cross-platform linking was tested on simulated data only.
+
+13
+00:02:11,090 --> 00:02:19,338
+CP-DFIR is open source. The code and a live demo are on GitHub. Thank you for watching.

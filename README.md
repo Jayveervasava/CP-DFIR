@@ -11,7 +11,9 @@ records every step in a **tamper-evident chain of custody**. It runs in the brow
 **[Live demo](https://cp-dfir-console.onrender.com/)**: click **Try demo**, no password needed. The first visit can take a minute to
 wake up. For real evidence, run CP-DFIR on your own computer.
 
-![CP-DFIR console detecting a changed evidence file](screenshots/webapp_tamper_detected.png)
+[![CP-DFIR console walkthrough, ending with a changed evidence file being detected](docs/images/demo.gif)](docs/demo/CP-DFIR_demo.mp4)
+
+**[Watch the demo video](docs/demo/CP-DFIR_demo.mp4)** (2 min 20 s, with narration and subtitles)
 
 ## The problem it solves
 

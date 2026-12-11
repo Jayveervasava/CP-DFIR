@@ -1,7 +1,9 @@
-# CP-DFIR: Cross-Platform DFIR Framework
+# CP-DFIR: full documentation
+
+[Back to the README](../README.md)
 
 [![tests](https://github.com/jayveervasava/CP-DFIR/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveervasava/CP-DFIR/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](../LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23973649.svg)](https://doi.org/10.5281/zenodo.23973649)
 ![version](https://img.shields.io/badge/version-1.4-blue.svg)
 
@@ -517,6 +519,6 @@ A `CITATION.cff` file is included so GitHub shows a "Cite this repository" butto
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 Jayveer Vasava.
+Released under the [MIT License](../LICENSE). Copyright (c) 2026 Jayveer Vasava.
 
 The sample captures downloaded by `real-eval` (EVTX-ATTACK-SAMPLES, Hayabusa samples, LogHub, Stratus Red Team) keep their own licenses and are not part of this repository.
